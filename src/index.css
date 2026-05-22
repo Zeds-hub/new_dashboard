@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-image: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f1f5f9 100%) !important;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: #1e293b;
+  }
+}
+
+/* 2. Pristine Modern Light Glass Panel - Followups Queue styling */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 10px 30px rgba(15, 23, 42, 0.04) !important;
+  border-radius: 24px;
+}
+
+/* Accent Glow and Accent Bars updated to premium indigo/cobalt */
+.accent-glow {
+  color: #4f46e5 !important;
+  text-shadow: 0 0 10px rgba(79, 70, 229, 0.2) !important;
+}
+
+.accent-bar {
+  background: linear-gradient(90deg, #4f46e5, #6366f1) !important;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.25) !important;
+}
+
+/* Universal overrides to make elements clean, high contrast & light theme like followups queue */
+input, select, textarea {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #6366f1 !important;
+  background-color: #ffffff !important;
+}
+
+/* Ensure headings have excellent contrast */
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a !important;
+}
+
+/* Global scrollbar style updates */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Base fade animations keyframes for page overlays */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideLeft {
+  animation: slideLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pristine Enterprise Layout & Table aesthetics - identical to Followups Queue standard */
+.glass-panel table {
+  background-color: transparent !important;
+}
+
+.glass-panel table thead tr {
+  background-color: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.glass-panel table thead th {
+  color: #64748b !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-family: var(--font-sans) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+.glass-panel table tbody tr {
+  background-color: transparent !important;
+  transition: background-color 150ms ease !important;
+}
+
+.glass-panel table tbody tr:hover {
+  background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+.glass-panel table tbody td {
+  color: #334155 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* Priority, danger badges, and status labels inside cards */
+.glass-panel span.bg-slate-950,
+.glass-panel div.bg-slate-950 {
+  background-color: #f1f5f9 !important;
+  color: #64748b !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.glass-panel span.bg-indigo-500\/10,
+.glass-panel div.bg-indigo-500\/10 {
+  background-color: #eff6ff !important;
+  color: #4f46e5 !important;
+  border: 1px solid #dbeafe !important;
+}
+
+.glass-panel span.bg-amber-500\/10,
+.glass-panel div.bg-amber-500\/10 {
+  background-color: #fffbeb !important;
+  color: #d97706 !important;
+  border: 1px solid #fef3c7 !important;
+}
+
+.glass-panel span.bg-rose-500\/15,
+.glass-panel div.bg-rose-500\/15 {
+  background-color: #fff1f2 !important;
+  color: #e11d48 !important;
+  border: 1px solid #ffe4e6 !important;
+}
+
+/* Status overlays */
+.glass-panel .bg-slate-950\/20, 
+.glass-panel .bg-slate-950\/30,
+.glass-panel .bg-slate-950\/40,
+.glass-panel .bg-slate-900\/50,
+.glass-panel .bg-slate-900\/60,
+.glass-panel .bg-slate-950\/60,
+.glass-panel .bg-slate-955\/20,
+.glass-panel .bg-slate-955\/30,
+.glass-panel .bg-slate-955\/40,
+.glass-panel .bg-slate-905\/50,
+.glass-panel .bg-slate-905\/60,
+.glass-panel .bg-slate-955\/60 {
+  background-color: #fafafa !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Custom layout contrast fixes for labels, descriptions and subtexts */
+.glass-panel p,
+.glass-panel .text-slate-300,
+.glass-panel .text-slate-400,
+.glass-panel .text-slate-450 {
+  color: #64748b !important;
+}
+
+.glass-panel .text-slate-100,
+.glass-panel .text-slate-200,
+.glass-panel .text-slate-202,
+.glass-panel .text-slate-205,
+.glass-panel .text-slate-250,
+.glass-panel .text-slate-305 {
+  color: #1e293b !important;
+}
+
+.glass-panel .text-indigo-400 {
+  color: #4f46e5 !important;
+}
+
+.glass-panel .border-slate-800,
+.glass-panel .border-slate-800\/65,
+.glass-panel .border-slate-800\/70,
+.glass-panel .border-slate-850 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Fix chat blocks in ZED's Live Gemini AI Command panel */
+.glass-panel div[role="log"], 
+.glass-panel div.space-y-4 .bg-slate-900\/60 {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Code-editor terminal overlays inside cards must maintain an elegant dark tone if matching terminal styles, 
+   but let's make standard boxes crisp white */
+.glass-panel form,
+.glass-panel .bg-slate-950\/40 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}

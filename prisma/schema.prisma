@@ -1,0 +1,170 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  SUPER_ADMIN
+  OPERATIONS_MANAGER
+  TEAM_LEAD
+  EMPLOYEE
+}
+
+enum TicketStatus {
+  OPEN
+  PENDING
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum SlaType {
+  FIRST_RESPONSE
+  RESOLUTION
+}
+
+model User {
+  id               String               @id @default(uuid())
+  clerkUserId      String               @unique
+  email            String               @unique
+  name             String
+  role             Role                 @default(EMPLOYEE)
+  status           String               @default("ACTIVE") // ACTIVE, INACTIVE, AWAY
+  teamId           String?
+  team             Team?                @relation("TeamMembers", fields: [teamId], references: [id])
+  ledTeam          Team?                @relation("TeamLeader")
+  
+  // Relations
+  tickets          Ticket[]             @relation("TicketAssignee")
+  performance      PerformanceMetric[]
+  notifications    Notification[]
+  auditLogs        AuditLog[]
+
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+}
+
+model Team {
+  id               String               @id @default(uuid())
+  name             String               @unique
+  leaderId         String?              @unique
+  leader           User?                @relation("TeamLeader", fields: [leaderId], references: [id])
+  members          User[]               @relation("TeamMembers")
+  
+  tickets          Ticket[]             @relation("TeamTickets")
+  
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+}
+
+model Ticket {
+  id               String               @id @default(uuid())
+  freshdeskId      Int                  @unique
+  subject          String
+  status           TicketStatus         @default(OPEN)
+  priority         TicketPriority       @default(LOW)
+  groupName        String?              // e.g. Billing, Support, Escalations
+  
+  assigneeId       String?
+  assignee         User?                @relation("TicketAssignee", fields: [assigneeId], references: [id])
+  
+  teamId           String?
+  team             Team?                @relation("TeamTickets", fields: [teamId], references: [id])
+  
+  // SLA Timers & Targets
+  createdTime      DateTime
+  firstResponseDue DateTime
+  resolutionDue    DateTime
+  
+  // Performance measurements
+  firstResponseTime DateTime?
+  resolutionTime    DateTime?
+  
+  isFirstResponseBreached Boolean       @default(false)
+  isResolutionBreached    Boolean       @default(false)
+  isSlaBreached           Boolean       @default(false)
+  
+  // AI Categorization / Prediction
+  riskCategory     String               @default("LOW")     // LOW, WARNING, HIGH
+  smartCategory    String?              // billing, bug, feature_request, general
+  burnoutSign      Boolean              @default(false)
+
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+}
+
+model SlaPolicy {
+  id                         String   @id @default(uuid())
+  priority                   TicketPriority
+  firstResponseTargetMinutes Int
+  resolutionTargetMinutes    Int
+  isActive                   Boolean  @default(true)
+  
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+}
+
+model PerformanceMetric {
+  id                  String   @id @default(uuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date                DateTime @default(now())
+  
+  ticketsHandled      Int      @default(0)
+  totalHandlingMinutes Int     @default(0) // total time to resolve
+  avgHandlingMinutes  Float    @default(0)
+  slaAdherencePercent Float    @default(100.0) // percentage met
+  resolutionRate      Float    @default(100.0)
+  
+  // AI Insights
+  burnoutRiskScore    Float    @default(0.0) // 0-100 score
+  productivityScore   Float    @default(0.0) // 0-100 score
+  aiSummary           String?  @db.Text
+  
+  createdAt           DateTime @default(now())
+}
+
+model Notification {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String   // BREACH, ALERT, DAILY_SUMMARY, INFO
+  title       String
+  message     String
+  isRead      Boolean  @default(false)
+  
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userName  String   @default("System")
+  action    String   // e.g. "USER_LOGIN", "SLA_BREACH", "CONFIG_UPDATED"
+  details   String   @db.Text
+  ipAddress String?
+  
+  createdAt DateTime @default(now())
+}
+
+model FreshdeskConnection {
+  id             String    @id @default(uuid())
+  domain         String    // e.g. "company.freshdesk.com"
+  apiKeyEncrypted String   // encrypted token or placeholder
+  status         String    @default("CONNECTED") // CONNECTED, FAILED
+  lastSyncedAt   DateTime?
+  
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}

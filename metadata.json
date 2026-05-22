@@ -1,0 +1,6 @@
+{
+  "name": "ZED's HUB",
+  "description": "Employee SLA & Performance Monitoring Portal integrated with Freshdesk with real-time operational insights, leaderboards, and Gemini-powered SLA predictive risks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
